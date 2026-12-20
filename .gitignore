@@ -1,0 +1,4 @@
+node_modules
+dist-test
+*.db-shm
+*.db-wal

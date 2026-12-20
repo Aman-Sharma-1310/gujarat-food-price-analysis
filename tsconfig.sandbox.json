@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "include": ["backend/src", "frontend/src", "scripts", "sandbox-types", "tests"] }

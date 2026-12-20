@@ -1,0 +1,56 @@
+{
+  "scope": {
+    "state": "Gujarat",
+    "requested_period": "2019-01-01 through 2024-12-31",
+    "retail_unit": "INR per kg",
+    "wholesale_source_unit": "INR per quintal",
+    "wholesale_normalized_unit": "INR per kg (price / 100)",
+    "source": "Ministry of Consumer Affairs, Food & Public Distribution (as stated in the source codebooks)",
+    "note": "Historical data only. Both retail and wholesale Gujarat series contain records from 2019; the latest available observations are in August 2024."
+  },
+  "retail": {
+    "rows": 44550,
+    "date_min": "2019-01-01",
+    "date_max": "2024-08-31",
+    "commodities": 22,
+    "missing_price": 70,
+    "duplicate_date_commodity_rows": 44
+  },
+  "wholesale": {
+    "rows": 41338,
+    "date_min": "2019-01-01",
+    "date_max": "2024-08-28",
+    "commodities": 22,
+    "missing_price": 795,
+    "duplicate_date_commodity_rows": 0
+  },
+  "matched_comparison": {
+    "rows": 40436,
+    "commodities": 22,
+    "date_min": "2019-01-01",
+    "date_max": "2024-08-28",
+    "complete_price_pairs": 39614,
+    "missing_retail_price_in_pairs": 70,
+    "missing_wholesale_price_in_pairs": 756,
+    "pairing": "Exact date + Gujarat + commodity. Ambiguous duplicate date/commodity keys in either source excluded from paired table; retained and flagged in individual source tables."
+  },
+  "yearly_record_counts": {
+    "retail": {
+      "2019": 7546,
+      "2020": 7656,
+      "2021": 7898,
+      "2022": 8030,
+      "2023": 8052,
+      "2024": 5368
+    },
+    "wholesale": {
+      "2019": 7546,
+      "2020": 7656,
+      "2021": 7876,
+      "2022": 8030,
+      "2023": 4928,
+      "2024": 5302
+    }
+  },
+  "important_coverage_note": "Both supplied files contain Gujarat observations from 2019. The latest available records are in August 2024, not through December 2024. The requested window is a filter, not proof of observations for every day; coverage differs by date and commodity."
+}

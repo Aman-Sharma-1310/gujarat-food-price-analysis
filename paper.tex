@@ -1,0 +1,169 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{Remaining Useful Life (RUL) Analysis of Deep Learning Approaches for Lithium-ion Battery}
+
+\author{\IEEEauthorblockN{Manav Sapovadiya}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{M.Tech CSE (Data Science) Student, Institute of Technology} \\
+\textit{Nirma University}, Ahmedabad, India - 382481 \\
+sapovadiyamanav9@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+The accurate prediction of the Remaining Useful Life (RUL) of lithium-ion batteries is essential for their efficient use in energy storage systems, electric vehicles, and portable devices. This study examines how deep learning models---such as Convolutional Neural Networks (CNNs), Feedforward Neural Networks (FNNs), and Recurrent Neural Networks (RNNs)---can help forecast battery lifespan using operational and degradation data. A detailed analysis was conducted to identify the main factors affecting battery health, including the number of charge-discharge cycles and gradual capacity loss. To improve accuracy, the models were trained and tested on extensive datasets, with refinements made using the $R^2$ score. This study explores various deep learning models to evaluate how well they can track and predict battery aging over time. The findings reveal that deep learning techniques, especially RNNs and FNNs, are highly effective in forecasting battery lifespan with great accuracy, making them useful for real-time monitoring. By improving battery health predictions, this research contributes to the development of smarter battery management systems, helping to enhance reliability and extend battery life.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Lithium-Ion Batteries, Remaining Useful Life (RUL), Convolutional Neural Network (CNN), Recurrent Neural Network (RNN), Feedforward Neural Network (FNN).
+\end{IEEEkeywords}
+
+\section{Introduction}
+Autonomy is greatly increased by linked hybrid energy storage when environmental and energy-related issues get worse. Owing to continuously advancing product technology, lithium batteries are used in a wide range of industries, including smartphones, smart grids, unmanned aerial vehicles (UAVs), new energy vehicles, and airplanes. Despite their many benefits, lithium-ion batteries' performance will eventually decline as their operating period and charge-discharge cycle times increase. Because lithium-ion batteries are used as energy storage and supply units, their deterioration frequently fails in the entire system and even causes numerous safety incidents.
+
+A significant part of battery monitoring is the battery state of health (SOH), and that is a qualitative measure of the battery's ability to store energy and transmit power. One important yet difficult problem with Li-ion battery applications is tracking capacity deterioration and forecasting the remaining useful life (RUL). In real-world applications, a Li-ion battery's capacity would gradually decline over time as it faced several cycles of charging and discharging until its end-of-life (EOL). Both the battery's power and capacity would decrease far more quickly after EOL, which might further impede operations or perhaps result in an emergency. To guarantee that the batteries are used under dependable circumstances, it is essential to build the appropriate battery health diagnosis system (BHDS).
+
+When a battery reaches 80\% of its initial capacity, which is known as the battery's end of life (EOL), its RUL is typically the number of cycles. Battery manufacturing would benefit from accurate RUL prediction using early cycle data. Prediction using early cycle data, for example, would speed up the battery manufacturing cycle, enable manufacturers to validate new manufacturing processes quickly, and grade new batteries according to their anticipated lifespans. The battery's material and the internal chemical reaction that occurs during charging and discharging have an impact on the battery's degradation process. Battery aging exhibits a very dynamic trend and is a significant process of change.
+
+In real-world use, factors including operating temperature, charge/discharge rate, and environmental stability will impact the battery's aging process and, in turn, its lifespan. The steadily declining battery capacity is frequently employed as an effective health indicator in the field of lithium-ion battery RUL prediction in order to monitor the battery's aging process.
+
+When a lithium-ion battery's capacity drops by 20--30\% of its rated value, it is generally considered to have failed.
+
+\section{Methodology}
+Various factors impact Remaining Useful Life of the Lithium ion battery. The following characteristics improve the prediction for RUL like Cycle Index, Discharge Time, Max. Voltage Discharge, Min. Voltage Discharge, Time constant current, Charging time, etc.
+
+\subsection{Dataset Description}
+Lithium Ion battery Remaining useful cycle (RUL) was determined based on the \texttt{Battery-RUL.csv} dataset, which contains multiple sensors as well as battery degradation parameters. The primary target variable for the regression models is the Remaining Useful Cycle (RUL).
+
+\subsection{Dataset Preprocessing}
+\subsubsection{Feature Selection}
+In feature selection, cycle time, voltage, and duration profiles were extracted. All input feature columns except RUL were treated as independent variables.
+
+\subsubsection{Normalization and Encoding}
+Min-Max scaling was applied to map numerical feature values into the standardized interval $[0, 1]$.
+
+\subsubsection{Data Splitting}
+The dataset was partitioned into an 80:20 ratio for training and testing respectively. The methodology examines three deep learning models: Convolutional Neural Network (CNN), Recurrent Neural Network (RNN), and Feedforward Neural Network (FNN), comparing their predictive performance.
+
+\subsection{CNN Model}
+The CNN architecture employs three fully connected hidden layers:
+\begin{itemize}
+    \item \textit{Input Layer:} The number of neurons matches the dimensionality of the extracted feature space.
+    \item \textit{Hidden Layers:} Each hidden layer incorporates the Rectified Linear Unit (ReLU) activation function. The first, second, and third hidden layers consist of 128, 64, and 32 neurons, respectively.
+    \item \textit{Output Layer:} A single neuron with a linear activation function produces continuous RUL predictions. The network was trained using a batch size of 32 across 100 epochs.
+\end{itemize}
+
+In classification mode, inputs are categorized into healthy ($1$, $\text{RUL} > \text{threshold}$) and near-failure ($0$, $\text{RUL} \le \text{threshold}$). For regression, the sum of squared residuals ($SS_{\text{res}}$) is minimized:
+\begin{equation}
+SS_{\text{res}} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+\end{equation}
+
+\subsection{RNN (LSTM) Model}
+Long Short-Term Memory (LSTM) is a specialized recurrent neural network (RNN) that excels in time-series forecasting. In contrast to conventional RNNs, LSTM incorporates a gating mechanism that facilitates selective information transmission.
+
+The LSTM framework comprises three primary gate components: input gate, forget gate, and output gate. The states of all these gates are derived from $x_k$ (current input) and $h_{k-1}$ (previous hidden state) via a sigmoidal unit.
+
+Total Sum of Squares ($SS_{\text{total}}$) represents overall variability:
+\begin{equation}
+SS_{\text{total}} = \sum_{i=1}^{n} (y_i - \bar{y})^2
+\end{equation}
+
+The coefficient of determination ($R^2$ score) measures the proportion of variance explained:
+\begin{equation}
+R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{total}}} = \frac{SSR}{SS_{\text{total}}}
+\end{equation}
+
+Mean Absolute Error (MAE) is computed as:
+\begin{equation}
+\text{MAE} = \frac{1}{K} \sum_{k=1}^{K} |y_k - \hat{y}_k|
+\end{equation}
+
+The objective / cost function $J(V)$ is formulated as:
+\begin{equation}
+J(V) = \sum_{i=1}^{c} \sum_{j=1}^{c_i} ||x_i - v_j||^2
+\end{equation}
+where $c$ denotes the number of clusters and $c_i$ denotes the data points within the $i$-th cluster. Training incorporates Dropout layers to reduce overfitting, utilizing a batch size of 32, 100 epochs, and a 0.2 validation split.
+
+\subsection{FNN Model}
+The Feedforward Neural Network (FNN) incorporates three fully connected layers:
+\begin{itemize}
+    \item \textit{Input Layer:} Receives the multidimensional feature inputs.
+    \item \textit{Hidden Layer:} Neurons compute a weighted linear combination of inputs followed by non-linear activation.
+    \item \textit{Output Layer:} Emits the final regression life estimate.
+\end{itemize}
+
+Training alters the weighting of the neurons to decrease prediction error through backpropagation and gradient descent:
+\begin{itemize}
+    \item \textit{Forward Pass:} Source data traverses the layers to compute estimated outputs.
+    \item \textit{Loss Estimation:} Mean Squared Error (MSE) is evaluated for continuous regression tasks.
+    \item \textit{Backpropagation:} Loss gradients with respect to each weight parameter are propagated to update weights iteratively.
+\end{itemize}
+
+\section{Result}
+The analysis of the experimental dataset obtained from 14 NMC-LCO 18650 batteries, cycled 1000 times at 25°C, focused on predicting Remaining Useful Life (RUL) using voltage and current features. The performance of CNN, RNN, and FNN was evaluated across classification metrics (accuracy, F1-score, recall, precision) and regression $R^2$ scores.
+
+\subsection{Feature Importance Analysis}
+A feature importance analysis was conducted to explain the influence of multiple parameters on RUL prediction:
+\begin{itemize}
+    \item \textit{Most Influential Features:} Discharge Time (F1), Time at 4.15V (F2), and Minimum Voltage Charge (F6) were the most dominant factors for predicting RUL. Discharge Time (F1) serves as a critical indicator of capacity degradation. Time at 4.15V (F2) captures charge retention capability, where shorter duration reveals premature degradation. Minimum Voltage Charge (F6) reflects loss of charge retention capacity.
+    \item \textit{Moderately Important Features:} Time Constant Current (F3), Voltage Decrement from 3.6V to 3.4V (F4), and Total Cycle Time provide supporting predictive fidelity.
+    \item \textit{Least Influential Features:} Maximum Voltage Discharge (F5) and Charging Time (F7) exhibited limited impact on long-term RUL prediction due to high cycle-to-cycle consistency and charging rate variations.
+\end{itemize}
+
+\subsection{Model Performance Metrics}
+Table~\ref{tab:metrics} indicates the classification performance of the models regarding accuracy, F1-score, recall, and precision. The FNN model surpassed the other designs, attaining the maximum accuracy of 99.50\%, an F1-score of 99.49\%, a recall of 99.46\%, and a precision of 99.53\%. The CNN model attained an accuracy of 98.29\%, whilst the RNN model acquired an accuracy of 98.31\%.
+
+\begin{table}[htbp]
+\caption{Accuracy, Precision, Recall and F1-Score}
+\label{tab:metrics}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Algorithms} & \textbf{Accuracy (\%)} & \textbf{F1-Score (\%)} & \textbf{Recall (\%)} & \textbf{Precision (\%)} \\
+\midrule
+CNN & 98.29 & 98.28 & 97.91 & 98.66 \\
+RNN & 98.31 & 98.31 & 98.11 & 98.51 \\
+\textbf{FNN} & \textbf{99.50} & \textbf{99.49} & \textbf{99.46} & \textbf{99.53} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regression Analysis for RUL Prediction}
+To investigate the models' ability to predict Remaining Useful Life (RUL), we analyzed their $R^2$-scores on both training and test sets, as shown in Table~\ref{tab:r2}. The FNN model displayed remarkable performance, earning an $R^2$-score of 99.95\% on the training set and 99.55\% on the test set, signaling great prediction accuracy. In contrast, CNN scored 96.26\% on the training set and 96.28\% on the test set, while RNN demonstrated an $R^2$-score of 87.60\% on training and 87.71\% on testing.
+
+\begin{table}[htbp]
+\caption{$R^2$-Score on Training Set and Test Set}
+\label{tab:r2}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Algorithms} & \textbf{$R^2$-score Training (\%)} & \textbf{$R^2$-score Test (\%)} \\
+\midrule
+CNN & 96.26 & 96.28 \\
+RNN & 87.60 & 87.71 \\
+\textbf{FNN} & \textbf{99.95} & \textbf{99.55} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+This study tested the effectiveness of three deep learning models in predicting the Remaining Useful Life (RUL) of NMC-LCO 18650 batteries using critical voltage and current features. The outcome revealed that Feedforward Neural Networks (FNN) significantly outshined CNN and RNN models, achieving the highest accuracy, F1-score, and $R^2$-score. The most important predictors of battery deterioration were Discharge Time (F1), Time at 4.15V (F2), and Minimum Voltage Charge (F6), highlighting their relative importance in determining battery health and life over many cycles.
+
+The outcome shows that deep learning RUL predictive models can be blended with Battery Management Systems (BMS) in order to advance real-time condition monitoring and upkeep approaches. Exact RUL forecasts allow organizations to maximize battery capacity, reduce service downtime, and ensure the security and dependability of energy storing systems. FNN performed most excellently when it came to generalization relative to the tested models, although RNN also experienced issues reading long-term development patterns, as a result, making it less suitable for this function.
+
+Even though these models have good forecasting capability, other external parameters such as temperature fluctuations, disparate discharge rates, and operational conditions may affect battery life in practical applications. Future studies must include more environmental parameters in the models to enhance their generalizability to other types of batteries and application environments. Additionally, transfer learning and hybrid modeling approaches should be studied to strengthen the robustness of RUL predictions.
+
+This research establishes a basis for more effective and sustainable battery management through the utilization of advanced deep learning algorithms. The incorporation of these predictive models into industrial applications can enhance battery longevity, reduce maintenance expenses, and aid in the advancement of more intelligent energy storage systems. Ongoing developments in model optimization and real-time deployment will persist in influencing the future of battery health monitoring and predictive maintenance.
+
+\end{document}
